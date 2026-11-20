@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>รายการสินค้า</title>
+</head>
+<body>
+
+  <h1>รายการสินค้า</h1>
+
+  <form action="/week2/index.html" method="GET">
+    <div>
+      <label for="productId">สินค้าที่สนใจ</label>
+      <select id="productId" name="productId" required>
+        <option value="">เลือกสินค้า</option>
+        <option value="notebook">Notebook</option>
+        <option value="mouse">Mouse</option>
+        <option value="keyboard">Keyboard</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="quantity">จำนวนที่สนใจ</label>
+      <input
+        type="number"
+        id="quantity"
+        name="quantity"
+        min="1"
+        required
+      >
+    </div>
+
+    <button type="submit">ทดลองส่งข้อมูล</button>
+  </form>
+
+</body>
+</html>
