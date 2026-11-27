@@ -1,27 +1,48 @@
+
 <!DOCTYPE html>
 <html lang="th">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>รายการสินค้า</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
+
+  <nav>
+    <a href="/week2/index.html">สินค้า</a>
+    <a href="#cart">ตะกร้าตัวอย่าง</a>
+  </nav>
 
   <h1>รายการสินค้า</h1>
 
+  <div id="catalog">
+    <div class="product">
+      <h2>Notebook</h2>
+      <p>สมุดบันทึก</p>
+    </div>
+
+    <div class="product">
+      <h2>pen</h2>
+      <p>ปากกาสำหรับเขียน</p>
+    </div>
+
+  <h2>แบบฟอร์มสนใจสินค้า</h2>
+
   <form action="/week2/index.html" method="GET">
+
     <div>
-      <label for="productId">สินค้าที่สนใจ</label>
+      <label for="productId">สินค้าที่สนใจ</label><br>
       <select id="productId" name="productId" required>
         <option value="">เลือกสินค้า</option>
         <option value="notebook">Notebook</option>
-        <option value="mouse">Mouse</option>
-        <option value="keyboard">Keyboard</option>
+        <option value="mouse">pen</option>
       </select>
     </div>
 
     <div>
-      <label for="quantity">จำนวนที่สนใจ</label>
+      <label for="quantity">จำนวนที่สนใจ</label><br>
       <input
         type="number"
         id="quantity"
@@ -32,7 +53,8 @@
     </div>
 
     <button type="submit">ทดลองส่งข้อมูล</button>
+    <button type="reset">คืนค่าเริ่มต้น</button>
+    <a href="#cart">เริ่มตัวอย่างใหม่</a>
   </form>
-
 </body>
 </html>
