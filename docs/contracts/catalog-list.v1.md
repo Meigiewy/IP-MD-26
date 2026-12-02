@@ -12,6 +12,7 @@ Query: available เลือกใส่ได้ รับ true หรือ f
 - `price`: number
 - `available`: boolean
 
+
 ## ผล query ทั้ง 4 กรณี
 1. `GET /api/v1/catalog/products?available=true` -> `200 OK` คืนเฉพาะ `pencil`, `eraser`
 2. `GET /api/v1/catalog/products?available=false` -> `200 OK` คืนเฉพาะ `ruler`, `sharpener`
