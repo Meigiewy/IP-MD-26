@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ขมรมมังงะ — บทเรียน HTML สัปดาห์ที่ 1</title>
+  </head>
+  <body>
+    <header>
+      <h1>ขมรมมังงะ</h1>
+      <nav aria-label="เมนูหลัก">
+        <a href="#New Series ">มังงะออกใหม่</a>
+        <a href="#MangaNews">ข่าวสารมังงะ</a>
+        <a href="#Newsmama">ข่าวสารนักเขียน</a>
+    
+      </nav>
+    </header>
+
+    <main>
+      <section aria-labelledby="welcome-title">
+        <h2 id="welcome-title">คำอธิบายชมรมมังงะ</h2>
+        <p>ชมรมนี้จัดทำสำหรับคนรักมังงะ และข่าวสารนักวาดนักเขียนมังงะ</p>
+      </section>
+
+      <section id="NewSeries " aria-labelledby="NewSeries-title">
+        <h2 id="NewSeries-title">มังงะออกใหม่</h2>
+        <article aria-labelledby="notebook-title">
+          <h3 id="notebook-title">เรื่อง ภูผาและโบนัสสุกี้</h3>
+          <p>เรื่องย่อ ภุผา รักสุกี้มาก และตกหลุมรัก</p>
+          <p>ราคา <data value="129">300 บาท </data></p>
+          <button type="button" disabled>เพิ่มลงตะกร้า — จะทำงานในบทเรียนภายหลัง</button>
+        </article>
+      </section>
+
+      <section id="MangaNews" aria-labelledby="MangaNews-title">
+        <h2 id="MangaNews-title">ข่าวสารมังงะ</h2>
+        <p>มังงะ เรื่องตุ้ยนอนหลับที่ท่าน้ำ ออกใหม่ ด่วน เปิดพรีออเดอร์ 32 ธันวานี้</p>
+      </section>
+
+      <section id="Newsmama" aria-labelledby="Newsmama-title">
+        <h2 id="Newsmama-title">ข่าวสารนักเขียน</h2>
+        <article aria-labelledby="notebook-title">
+          <h3 id="notebook-title">นักเขียนสิ้นมังงะงดต่อ</h3>
+          <p>ตาย
+          </p>
+          <button type="button" disabled>เพิ่มลงตะกร้า — จะทำงานในบทเรียนภายหลัง</button>
+        </article>
+      </section>
+
+    </main>
+
+    <footer>
+      <p>ตัวอย่างสำหรับฝึกอ่านโครงสร้างเอกสารและ DOM</p>
+    </footer>
+  </body>
+</html>
