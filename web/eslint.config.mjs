@@ -1,6 +1,8 @@
+
 import eslint from "@eslint/js";
 import svelte from "eslint-plugin-svelte";
 import tseslint from "typescript-eslint";
+import globals from "globals";
 
 export default tseslint.config(
   {
@@ -15,6 +17,12 @@ export default tseslint.config(
       parserOptions: {
         parser: tseslint.parser,
       },
+    },
+  },
+  {
+    files: ["**/*.svelte", "static/**/*.js"],
+    languageOptions: {
+      globals: globals.browser,
     },
   },
 );
