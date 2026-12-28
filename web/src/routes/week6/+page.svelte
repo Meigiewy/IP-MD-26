@@ -1,4 +1,5 @@
 <svelte:options runes={true} />
+
 <script lang="ts">
   import ResourceList from '../../lib/week6/ResourceList.svelte';
   import { isResourceList } from '../../lib/week6/resource';
@@ -7,13 +8,13 @@
   type LoadState = 'idle' | 'loading' | 'ready' | 'empty' | 'error';
   type ErrorKind = 'http' | 'network' | 'invalid-data' | null;
 
-  let state = $state<LoadState>('idle');
-  let resources = $state<Resource[]>([]);
-  let errorKind = $state<ErrorKind>(null);
-  let errorMessage = $state('');
+  let loadState: LoadState = $state('idle');
+  let resources: Resource[] = $state([]);
+  let errorKind: ErrorKind = $state(null);
+  let errorMessage: string = $state('');
 
   async function loadResources() {
-    state = 'loading';
+    loadState = 'loading';
     errorKind = null;
     errorMessage = '';
 
@@ -24,14 +25,14 @@
     } catch {
       errorKind = 'network';
       errorMessage = 'เชื่อมต่อไม่ได้ กรุณาลองอีกครั้ง';
-      state = 'error';
+      loadState = 'error';
       return;
     }
 
     if (!response.ok) {
       errorKind = 'http';
       errorMessage = 'HTTP ' + response.status + ': โหลดรายการไม่สำเร็จ';
-      state = 'error';
+      loadState = 'error';
       return;
     }
 
@@ -42,34 +43,34 @@
     } catch {
       errorKind = 'invalid-data';
       errorMessage = 'อ่าน JSON ไม่ได้';
-      state = 'error';
+      loadState = 'error';
       return;
     }
 
     if (!isResourceList(payload)) {
       errorKind = 'invalid-data';
       errorMessage = 'ข้อมูลไม่ตรงรูปแบบ';
-      state = 'error';
+      loadState = 'error';
       return;
     }
 
     resources = payload;
-    state = resources.length === 0 ? 'empty' : 'ready';
+    loadState = resources.length === 0 ? 'empty' : 'ready';
   }
 </script>
 
 <main>
   <h1>รายการสินค้า</h1>
 
-  <button onclick={loadResources} disabled={state === 'loading'}>
+  <button onclick={loadResources} disabled={loadState === 'loading'}>
     โหลดรายการ
   </button>
 
-  {#if state === 'idle'}
+  {#if loadState === 'idle'}
     <p>กดปุ่มเพื่อโหลดรายการ</p>
-  {:else if state === 'loading'}
+  {:else if loadState === 'loading'}
     <p role="status">กำลังโหลด...</p>
-  {:else if state === 'error'}
+  {:else if loadState === 'error'}
     <p role="alert" data-error-kind={errorKind}>{errorMessage}</p>
     <button onclick={loadResources}>ลองอีกครั้ง</button>
   {:else}

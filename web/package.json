@@ -1,8 +1,11 @@
 {
   "name": "course-web-development",
   "private": true,
-  "type": "module",
-  "packageManager": "bun@1.4.2",
+ "type": "module",
+"imports": {
+  "#lib/*": "./src/lib/*"
+},
+"packageManager": "bun@1.4.2",
   "scripts": {
     "dev": "vite dev",
     "build": "vite build",
