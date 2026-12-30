@@ -1,0 +1,9 @@
+# Local databases
+microservices/data/
+
+# Dependencies
+node_modules/
+
+# Temporary recovery files
+.recovery/
+*.recovery.tmp.ts
